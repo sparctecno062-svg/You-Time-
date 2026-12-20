@@ -1,0 +1,67 @@
+name: Build YouTime Android APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install ImageMagick
+        run: sudo apt-get update && sudo apt-get install -y imagemagick
+
+      - name: Install web dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build YouTime web bundle
+        run: npm run build
+
+      - name: Install Capacitor 7 & plugins
+        run: |
+          npm install --no-save --legacy-peer-deps \
+            @capacitor/core@7 \
+            @capacitor/cli@7 \
+            @capacitor/android@7 \
+            @capacitor/status-bar@7 \
+            @capacitor/splash-screen@7
+
+      - name: Generate Android project & sync
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Apply exact YouTime logo & native permissions
+        run: bash scripts/apply-android-branding.sh
+
+      - name: Build installable Android APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload YouTime APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: YouTime-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30

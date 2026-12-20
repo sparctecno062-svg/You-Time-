@@ -2,14 +2,21 @@
   "appId": "studio.ai.youtime",
   "appName": "YouTime",
   "webDir": "dist",
-  "bundledWebRuntime": false,
   "server": {
     "url": "https://youtimebestclips.ai.studio",
-    "cleartext": false
+    "cleartext": false,
+    "allowNavigation": [
+      "youtimebestclips.ai.studio",
+      "*.firebaseapp.com",
+      "accounts.google.com",
+      "*.googleapis.com",
+      "*.giphy.com"
+    ]
   },
   "android": {
     "allowMixedContent": false,
-    "backgroundColor": "#000000"
+    "backgroundColor": "#000000",
+    "captureInput": true
   },
   "ios": {
     "contentInset": "automatic",
@@ -19,7 +26,12 @@
     "SplashScreen": {
       "launchShowDuration": 1200,
       "backgroundColor": "#000000",
-      "showSpinner": false
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#000000"
     }
   }
 }

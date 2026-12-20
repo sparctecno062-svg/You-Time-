@@ -1,27 +1,15 @@
-# Сохтани барномаи Android ва iOS барои YouTime (Capacitor)
+# Гирифтани барномаи Android (`.apk`) барои YouTime
 
-Пас аз пайваст кардани лоиҳа ба **GitHub**, шумо метавонед **YouTime**-ро ба барномаи ҳақиқии Android (`.apk` / `.aab`) ва iOS табдил диҳед:
+Лоиҳа барои сохтани **APK-и ҳақиқии Android** тавассути **GitHub Actions** пурра омода аст — ба шумо Android Studio ё компютери пурқувват лозим нест!
 
-```bash
-git clone <суроғаи-репозиторийи-GitHub-и-шумо>
-cd <номи-папка>
-npm install
-npm run build
+## Чӣ тавр APK-ро гиред (3 клик)
+1. Пас аз пайваст/навсозӣ кардани лоиҳа дар **GitHub**, репозиторийи худро кушоед.
+2. Ба ҷадвали **Actions** дар боло гузаред — раванди **Build YouTime Android APK** худкор оғоз мешавад (агар набошад, онро кушода **Run workflow** пахш кунед).
+3. Пас аз тамом шудан (тақрибан 3–5 дақиқа), ба поён фаромада **YouTime-Android-APK**-ро зеркашӣ кунед, архивро кушоед ва `app-debug.apk`-ро дар телефон насб намоед.
 
-# Насби Capacitor
-npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/ios
-npx cap add android
-npx cap add ios
-npx cap sync
-```
+## Чӣ дар дохили APK аст
+- **Логои 100% айнан ҳамон тасвири фиристодаи шумо** дар ҳамаи андозаҳои нишонаи Android ва экрани кушодашавӣ.
+- **Пайвасти мустақим** ба `https://youtimebestclips.ai.studio` (базаи воқеӣ, Stories, Clips, чат, YouTime AI ва аналитика).
+- Иҷозатҳои пурра барои **камера**, **микрофон (паёмҳои овозӣ / Live)**, **интернет** ва **вибратсия (haptics)**.
 
-## Кушодан дар Android Studio (барои APK / Google Play)
-```bash
-npx cap open android
-```
-Сипас дар Android Studio: **Build → Generate Signed Bundle / APK**.
-
-## Эзоҳ
-- Конфигуратсияи `capacitor.config.json` аллакай ба `https://youtimebestclips.ai.studio` равона шудааст, то ҳамаи API-ҳо ва базаи маълумот бе мушкилӣ кор кунанд.
-- Нишонаи расмии YouTime дар `public/icons/icon-512.png` ва `public/icons/apple-touch-icon.png` ҷойгир аст.
-- Агар хоҳед ройгон бе Android Studio APK созед, пас аз **Republish** ба `https://www.pwabuilder.com` рафта суроғаи `https://youtimebestclips.ai.studio`-ро ворид кунед.
+> **Муҳим:** Пеш аз насб/истифодаи барнома, дар AI Studio тугмаи **Republish**-ро пахш кунед, то суроғаи `https://youtimebestclips.ai.studio` бо тағйироти навтарин навсозӣ шавад.
