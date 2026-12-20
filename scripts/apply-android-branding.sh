@@ -13,8 +13,12 @@ if [ ! -f "$ICON_SRC" ] || [ ! -f "$MASKABLE_SRC" ]; then
   exit 1
 fi
 
-if ! command -v convert >/dev/null 2>&1; then
-  echo "ERROR: ImageMagick (convert) is required." >&2
+if command -v magick >/dev/null 2>&1; then
+  IM_CMD="magick"
+elif command -v convert >/dev/null 2>&1; then
+  IM_CMD="convert"
+else
+  echo "ERROR: ImageMagick (magick/convert) is required." >&2
   exit 1
 fi
 
@@ -38,14 +42,14 @@ declare -A FOREGROUND_SIZES=(
 for dir in "${!LEGACY_SIZES[@]}"; do
   size="${LEGACY_SIZES[$dir]}"
   mkdir -p "$RES_DIR/$dir"
-  convert "$ICON_SRC" -filter Lanczos -resize "${size}x${size}!" -strip "PNG32:$RES_DIR/$dir/ic_launcher.png"
-  convert "$ICON_SRC" -filter Lanczos -resize "${size}x${size}!" -strip "PNG32:$RES_DIR/$dir/ic_launcher_round.png"
+  "$IM_CMD" "$ICON_SRC" -filter Lanczos -resize "${size}x${size}!" -strip "PNG32:$RES_DIR/$dir/ic_launcher.png"
+  "$IM_CMD" "$ICON_SRC" -filter Lanczos -resize "${size}x${size}!" -strip "PNG32:$RES_DIR/$dir/ic_launcher_round.png"
 done
 
 for dir in "${!FOREGROUND_SIZES[@]}"; do
   size="${FOREGROUND_SIZES[$dir]}"
   mkdir -p "$RES_DIR/$dir"
-  convert "$MASKABLE_SRC" -filter Lanczos -resize "${size}x${size}!" -strip "PNG32:$RES_DIR/$dir/ic_launcher_foreground.png"
+  "$IM_CMD" "$MASKABLE_SRC" -filter Lanczos -resize "${size}x${size}!" -strip "PNG32:$RES_DIR/$dir/ic_launcher_foreground.png"
 done
 
 # Pure black adaptive icon background matching the uploaded logo frame
@@ -59,10 +63,10 @@ XML
 
 # Pure black splash screens with exact centered YouTime clock logo
 mkdir -p "$RES_DIR/drawable"
-convert "$ICON_SRC" -filter Lanczos -resize 360x360 -gravity center -background "#000000" -extent 1080x1920 -strip "PNG32:$RES_DIR/drawable/splash.png"
+"$IM_CMD" "$ICON_SRC" -filter Lanczos -resize 360x360 -gravity center -background "#000000" -extent 1080x1920 -strip "PNG32:$RES_DIR/drawable/splash.png"
 for splash_dir in "$RES_DIR"/drawable-port-* "$RES_DIR"/drawable-land-*; do
   if [ -d "$splash_dir" ]; then
-    convert "$ICON_SRC" -filter Lanczos -resize 360x360 -gravity center -background "#000000" -extent 1080x1920 -strip "PNG32:$splash_dir/splash.png"
+    "$IM_CMD" "$ICON_SRC" -filter Lanczos -resize 360x360 -gravity center -background "#000000" -extent 1080x1920 -strip "PNG32:$splash_dir/splash.png"
   fi
 done
 

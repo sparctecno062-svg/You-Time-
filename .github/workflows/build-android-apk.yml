@@ -27,41 +27,82 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Set up Android SDK 35
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+
       - name: Install ImageMagick
         run: sudo apt-get update && sudo apt-get install -y imagemagick
 
-      - name: Install web dependencies
-        run: npm install --legacy-peer-deps
-
-      - name: Build YouTime web bundle
-        run: npm run build
-
-      - name: Install Capacitor 7 & plugins
+      - name: Build isolated Capacitor 7 Android shell
         run: |
-          npm install --no-save --legacy-peer-deps \
+          set -euo pipefail
+          REPO_DIR="$PWD"
+          BUILD_DIR="$RUNNER_TEMP/youtime-cap"
+          rm -rf "$BUILD_DIR"
+          mkdir -p "$BUILD_DIR/dist"
+
+          # Minimal fallback screen in case device starts completely offline
+          cp "$REPO_DIR/public/icons/icon-192.png" "$BUILD_DIR/dist/icon-192.png"
+          cat > "$BUILD_DIR/dist/index.html" <<'HTML'
+          <!doctype html>
+          <html lang="tg">
+            <head>
+              <meta charset="UTF-8" />
+              <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+              <title>YouTime</title>
+              <style>
+                body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #000; color: #fff; font-family: system-ui, -apple-system, sans-serif; text-align: center; padding: 24px; }
+                img { width: 96px; height: 96px; border-radius: 20px; }
+                p { color: #a1a1aa; font-size: 14px; max-width: 280px; margin: 0; }
+                button { margin-top: 8px; padding: 12px 24px; border: 0; border-radius: 999px; background: linear-gradient(135deg, #7c3aed, #ec4899); color: #fff; font-weight: 700; font-size: 14px; }
+              </style>
+            </head>
+            <body>
+              <img src="./icon-192.png" alt="YouTime" />
+              <p>Барои кушодани YouTime интернетро фаъол кунед.</p>
+              <button onclick="location.reload()">Боз кӯшиш кардан</button>
+            </body>
+          </html>
+          HTML
+
+          cat > "$BUILD_DIR/package.json" <<'JSON'
+          {
+            "name": "youtime-android",
+            "version": "1.0.0",
+            "private": true
+          }
+          JSON
+
+          cp "$REPO_DIR/capacitor.config.json" "$BUILD_DIR/capacitor.config.json"
+          mkdir -p "$BUILD_DIR/public/icons"
+          cp "$REPO_DIR/public/icons/icon-512.png" "$BUILD_DIR/public/icons/icon-512.png"
+          cp "$REPO_DIR/public/icons/icon-maskable-512.png" "$BUILD_DIR/public/icons/icon-maskable-512.png"
+
+          cd "$BUILD_DIR"
+          npm install --no-audit --no-fund \
             @capacitor/core@7 \
             @capacitor/cli@7 \
             @capacitor/android@7 \
             @capacitor/status-bar@7 \
             @capacitor/splash-screen@7
 
-      - name: Generate Android project & sync
-        run: |
           npx cap add android
           npx cap sync android
 
-      - name: Apply exact YouTime logo & native permissions
-        run: bash scripts/apply-android-branding.sh
+          bash "$REPO_DIR/scripts/apply-android-branding.sh"
 
-      - name: Build installable Android APK
-        working-directory: android
-        run: |
+          cd android
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
+
+          mkdir -p "$REPO_DIR/build-output"
+          cp app/build/outputs/apk/debug/app-debug.apk "$REPO_DIR/build-output/YouTime.apk"
 
       - name: Upload YouTime APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: YouTime-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: build-output/YouTime.apk
           retention-days: 30
