@@ -61,6 +61,34 @@ cat > "$RES_DIR/values/ic_launcher_background.xml" <<'XML'
 </resources>
 XML
 
+# Keep status bar black with crisp icons and prevent top overlap on Android 15+
+cat > "$RES_DIR/values/styles.xml" <<'XML'
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <item name="colorPrimary">#7C3AED</item>
+        <item name="colorPrimaryDark">#000000</item>
+        <item name="colorAccent">#A855F7</item>
+    </style>
+
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowBackground">#000000</item>
+        <item name="android:statusBarColor">#000000</item>
+        <item name="android:navigationBarColor">#000000</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="android:windowBackground">@drawable/splash</item>
+        <item name="android:statusBarColor">#000000</item>
+        <item name="android:navigationBarColor">#000000</item>
+    </style>
+</resources>
+XML
+
 # Pure black splash screens with exact centered YouTime clock logo
 mkdir -p "$RES_DIR/drawable"
 "$IM_CMD" "$ICON_SRC" -filter Lanczos -resize 360x360 -gravity center -background "#000000" -extent 1080x1920 -strip "PNG32:$RES_DIR/drawable/splash.png"

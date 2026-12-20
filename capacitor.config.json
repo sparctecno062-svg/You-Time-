@@ -3,10 +3,10 @@
   "appName": "YouTime",
   "webDir": "dist",
   "server": {
-    "url": "https://youtimebestclips.ai.studio",
+    "url": "https://youtimeplatform.ai.studio",
     "cleartext": false,
     "allowNavigation": [
-      "youtimebestclips.ai.studio",
+      "youtimeplatform.ai.studio",
       "*.firebaseapp.com",
       "accounts.google.com",
       "*.googleapis.com",
@@ -30,6 +30,7 @@
       "androidScaleType": "CENTER_CROP"
     },
     "StatusBar": {
+      "overlaysWebView": false,
       "style": "DARK",
       "backgroundColor": "#000000"
     }
