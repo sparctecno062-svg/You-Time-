@@ -1,0 +1,34 @@
+{
+  "id": "/",
+  "name": "YouTime — Шабакаи иҷтимоии видеоӣ ва AI",
+  "short_name": "YouTime",
+  "description": "Шабакаи иҷтимоии видеоӣ бо зеҳни сунъӣ, Clips, Stories, чат ва аналитикаи воқеӣ.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#7C3AED",
+  "orientation": "portrait-primary",
+  "lang": "tg",
+  "categories": ["social", "video", "entertainment"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

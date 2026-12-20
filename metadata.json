@@ -1,0 +1,6 @@
+{
+  "name": "YouTime",
+  "description": "Шабакаи иҷтимоии видеоӣ бо зеҳни сунъӣ, Clips, Stories, чат, камера бо 66 филтр ва аналитикаи воқеӣ.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

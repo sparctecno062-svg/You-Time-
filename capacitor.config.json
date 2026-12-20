@@ -1,0 +1,25 @@
+{
+  "appId": "studio.ai.youtime",
+  "appName": "YouTime",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "url": "https://youtimebestclips.ai.studio",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#000000"
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "backgroundColor": "#000000"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#000000",
+      "showSpinner": false
+    }
+  }
+}
